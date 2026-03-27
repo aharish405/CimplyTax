@@ -1,0 +1,66 @@
+@import './shared.css';
+
+/* Pricing */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.pricing-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--r-2xl); padding: 32px 28px;
+  display: flex; flex-direction: column; transition: all var(--t-base);
+  position: relative; overflow: hidden;
+}
+.pricing-card:hover { box-shadow: var(--shadow-xl); border-color: transparent; transform: translateY(-4px); }
+.pricing-card--highlight { border-color: var(--brand-500); background: #0b1628; color: var(--white); transform: scale(1.035); }
+.pricing-card--highlight:hover { transform: scale(1.035) translateY(-4px); }
+
+.pricing-popular {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  background: var(--brand-600); color: white;
+  padding: 4px 18px; border-radius: 0 0 10px 10px;
+  font-size: .72rem; font-weight: 800; letter-spacing: .06em; white-space: nowrap;
+}
+.pricing-card__icon { width: 44px; height: 44px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.pricing-card__name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: var(--gray-900); margin-bottom: 6px; }
+.pricing-card--highlight .pricing-card__name { color: white; }
+.pricing-card__desc { font-size: .9rem; color: var(--gray-600); margin-bottom: 22px; line-height: 1.55; }
+.pricing-card--highlight .pricing-card__desc { color: rgba(255,255,255,.55); }
+
+.pricing-price { display: flex; align-items: flex-end; gap: 2px; margin-bottom: 22px; }
+.price-currency { font-size: 1.125rem; font-weight: 700; color: var(--gray-900); line-height: 1.6; }
+.price-amount { font-family: var(--font-display); font-size: 2.75rem; font-weight: 900; color: var(--gray-900); letter-spacing: -.04em; line-height: 1; }
+.price-period { font-size: .875rem; color: var(--gray-500); margin-bottom: 4px; margin-left: 2px; }
+.pricing-card--highlight .price-currency,
+.pricing-card--highlight .price-amount { color: white; }
+.pricing-card--highlight .price-period { color: rgba(255,255,255,.5); }
+
+.pricing-card__cta { width: 100%; justify-content: center; margin-bottom: 24px; }
+.pricing-features { flex: 1; display: flex; flex-direction: column; gap: 9px; }
+.pricing-features-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--gray-400); margin-bottom: 4px; }
+.pricing-card--highlight .pricing-features-label { color: rgba(255,255,255,.35); }
+.pf-item { display: flex; align-items: center; gap: 9px; font-size: .875rem; }
+.pf-item.included span { color: var(--gray-800); }
+.pf-item.excluded span { color: var(--gray-300); text-decoration: line-through; }
+.pricing-card--highlight .pf-item.included span { color: rgba(255,255,255,.8); }
+.pf-x { width: 14px; height: 14px; display: flex; align-items: center; justify-content: center; color: var(--gray-300); font-size: .75rem; }
+
+/* Addons */
+.addons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.addon-row {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 14px 18px; gap: 16px;
+  transition: all var(--t-fast);
+}
+.addon-row:hover { box-shadow: var(--shadow-sm); border-color: var(--brand-300); }
+.addon-row__name { font-size: .9375rem; font-weight: 600; color: var(--gray-900); }
+.addon-row__right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.addon-row__price { font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--brand-600); }
+
+/* Pricing FAQ */
+.pfaq-list { display: flex; flex-direction: column; }
+.pfaq-item { border-bottom: 1px solid var(--border); }
+.pfaq-q { width:100%; padding:18px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; background:none; font-size:.9375rem; font-weight:600; color:var(--gray-800); text-align:left; cursor:pointer; }
+.pfaq-q:hover { color: var(--brand-600); }
+.pfaq-item.open .pfaq-q { color: var(--brand-600); }
+.pfaq-a p { padding: 0 0 16px; font-size:.9rem; color:var(--gray-600); line-height:1.7; }
+
+@media(max-width:1024px) { .pricing-grid{grid-template-columns:1fr; max-width:420px; margin:0 auto;} .pricing-card--highlight{transform:none;} .pricing-card--highlight:hover{transform:translateY(-4px);} .addons-grid{grid-template-columns:1fr;} }

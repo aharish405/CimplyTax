@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap');
+
+/* ─── Design Tokens ──────────────────────────────────────────────────────── */
+:root {
+  --brand-700: #1a3faa;
+  --brand-600: #2250e8;
+  --brand-500: #3b6ef4;
+  --brand-400: #6b90f7;
+  --brand-100: #e8effe;
+  --brand-50: #f0f5ff;
+
+  --green-600: #059669;
+  --green-500: #10b981;
+  --green-400: #34d399;
+  --green-100: #d1fae5;
+  --green-50: #ecfdf5;
+
+  --orange-500: #f97316;
+  --orange-100: #ffedd5;
+
+  --gray-950: #08091a;
+  --gray-900: #111827;
+  --gray-800: #1f2937;
+  --gray-700: #374151;
+  --gray-600: #4b5563;
+  --gray-500: #6b7280;
+  --gray-400: #9ca3af;
+  --gray-300: #d1d5db;
+  --gray-200: #e5e7eb;
+  --gray-100: #f3f4f6;
+  --gray-50:  #f9fafb;
+  --white: #ffffff;
+
+  --text-primary:   var(--gray-900);
+  --text-secondary: var(--gray-600);
+  --border:         var(--gray-200);
+
+  --shadow-xs: 0 1px 2px rgba(0,0,0,.05);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 20px rgba(0,0,0,.09);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.11);
+  --shadow-xl: 0 24px 64px rgba(0,0,0,.14);
+  --shadow-brand: 0 8px 30px rgba(34,80,232,.22);
+  --shadow-green: 0 8px 30px rgba(16,185,129,.20);
+
+  --r-sm:   4px;
+  --r-md:   6px;
+  --r-lg:   8px;
+  --r-xl:  12px;
+  --r-2xl: 16px;
+  --r-full:  6px;
+
+  --t-fast: .14s ease;
+  --t-base: .22s ease;
+  --t-slow: .4s ease;
+
+  /* Heading font */
+  --font-display: 'Bricolage Grotesque', 'Inter', sans-serif;
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-primary);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; outline: none; font-family: inherit; }
+ul, ol { list-style: none; }
+::selection { background: rgba(34,80,232,.15); }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+
+/* ─── Layout ─────────────────────────────────────────────────────────────── */
+.container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+.section { padding: 88px 0; }
+.section-sm { padding: 52px 0; }
+
+/* ─── Typography ─────────────────────────────────────────────────────────── */
+/* Display headings now use Bricolage Grotesque */
+h1, h2, .display { font-family: var(--font-display); }
+
+.section-label {
+  font-size: .8125rem; font-weight: 600; color: var(--gray-500);
+  letter-spacing: .06em; text-transform: uppercase;
+  margin-bottom: 12px; display: block;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 800; color: var(--gray-900);
+  line-height: 1.12; letter-spacing: -.03em;
+  margin-bottom: 16px;
+}
+.section-title span { color: var(--brand-600); }
+.section-title em   { color: var(--green-600); font-style: normal; }
+
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .8rem; font-weight: 700; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--brand-600);
+  border-left: 3px solid var(--brand-600);
+  padding: 0 0 0 10px; margin-bottom: 14px;
+}
+
+.section-subtitle {
+  font-size: 1.0625rem; color: var(--text-secondary);
+  line-height: 1.75; max-width: 540px;
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 22px; border-radius: var(--r-full);
+  font-size: .9375rem; font-weight: 600;
+  letter-spacing: .005em; transition: all var(--t-base);
+  white-space: nowrap; cursor: pointer;
+}
+.btn-primary {
+  background: var(--brand-600); color: var(--white);
+  box-shadow: 0 2px 8px rgba(34,80,232,.3);
+}
+.btn-primary:hover { background: var(--brand-700); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(34,80,232,.35); }
+
+.btn-green { background: var(--green-600); color: var(--white); }
+.btn-green:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent; color: var(--brand-600);
+  border: 1.5px solid rgba(34,80,232,.3);
+}
+.btn-outline:hover { background: var(--brand-50); border-color: var(--brand-400); }
+
+.btn-ghost {
+  background: rgba(255,255,255,.085); color: var(--white);
+  border: 1.5px solid rgba(255,255,255,.2);
+  backdrop-filter: blur(6px);
+}
+.btn-ghost:hover { background: rgba(255,255,255,.15); }
+
+.btn-white { background: var(--white); color: var(--brand-600); box-shadow: var(--shadow-md); }
+.btn-white:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+.btn-sm   { padding: 8px 16px; font-size: .875rem; }
+.btn-lg   { padding: 13px 28px; font-size: 1rem; }
+.btn-xl   { padding: 16px 36px; font-size: 1.0625rem; }
+
+/* ─── Cards ──────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--white); border-radius: var(--r-xl);
+  border: 1px solid var(--border); padding: 24px;
+  transition: all var(--t-base);
+}
+.card:hover { box-shadow: var(--shadow-lg); border-color: transparent; transform: translateY(-2px); }
+
+/* ─── Badges ─────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: var(--r-full);
+  font-size: .75rem; font-weight: 600;
+}
+.badge-blue  { background: var(--brand-100); color: var(--brand-600); }
+.badge-green { background: var(--green-100); color: var(--green-600); }
+.badge-orange{ background: var(--orange-100); color: var(--orange-500); }
+.badge-gray  { background: var(--gray-100); color: var(--gray-700); }
+
+/* ─── Misc utils ─────────────────────────────────────────────────────────── */
+.text-center { text-align: center; }
+.text-white  { color: var(--white); }
+.bg-surface  { background: var(--gray-50); }
+.bg-dark     { background: var(--gray-950); }
+.bg-navy     { background: #0b1628; }
+.overflow-hidden { overflow: hidden; }
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────── */
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.65)} }
+.animate-float { animation: float 3.8s ease-in-out infinite; }
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+@media(max-width:1024px){ .section{padding:68px 0;} }
+@media(max-width:768px) { .section{padding:52px 0;} .container{padding:0 18px;} }
